@@ -1,0 +1,452 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid #000;
+}
+
+.header {
+    background: #b3cde0;
+    padding: 10px;
+    border-bottom: 2px solid #000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.x-box {
+    border: 2px solid #000;
+    padding: 5px 10px;
+    background: #fff;
+    font-weight: light;
+}
+
+.middle {
+    flex: 1;
+    display: flex;
+    border-bottom: 2px solid #000;
+}
+
+.left {
+    background: #fddbc7;
+    padding: 15px;
+    border-right: 2px solid #000;
+    width: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: light;
+}
+
+.center-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.top-center {
+    background: #d9f0d3;
+    padding: 10px;
+    border-bottom: 2px solid #000;
+    text-align: center;
+    font-weight: light;
+    position: relative;
+}
+
+.main-center {
+    background: #fff;
+    padding: 15px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: light;
+    position: relative;
+    overflow: hidden;
+}
+
+.right-area {
+    width: 200px;
+    border-left: 2px solid #000;
+    display: flex;
+    flex-direction: column;
+}
+
+.top-right {
+    background: #fddbc7;
+    padding: 15px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: light;
+    border-bottom: 2px solid #000;
+}
+
+.bottom-right {
+    background: #d9f0d3;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: light;
+}
+
+.footer {
+    background: #b3cde0;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.y-box {
+    border: 2px solid #000;
+    padding: 5px 10px;
+    background: #fff;
+    font-weight: light;
+}
+
+.menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 15px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: black;
+    font-weight: light;
+    padding: 5px 10px;
+    border-radius: 3px;
+    transition: background-color 0.3s;
+}
+
+.menu a:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Стилі для анімації */
+#playBtn {
+    padding: 8px 16px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 10px;
+    display: inline-block;
+}
+
+#playBtn:hover {
+    background-color: #45a049;
+}
+
+/* Work area - повністю заповнює блок 5 */
+.work-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    z-index: 100;
+    display: none;
+    flex-direction: column;
+}
+
+/* Anim area - (Wmax-10px) х (Hmax-50px) з зеленою рамкою 5px */
+.anim-area {
+    flex: 1;
+    border: 5px solid green;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Controls - решта місця */
+.controls-area {
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    background: #f0f0f0;
+}
+
+/* Круг радіусом 10px */
+.circle {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: green;
+    border-radius: 50%;
+    z-index: 10;
+}
+
+/* Текстури 32x32 */
+.texture {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    background-size: 32px 32px;
+    background-repeat: repeat;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Повідомлення зліва в controls */
+.event-messages {
+    flex: 1;
+    overflow-y: auto;
+    max-height: 40px;
+    padding: 5px;
+    font-size: 12px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    margin-right: 10px;
+}
+
+.event-item {
+    margin-bottom: 2px;
+    padding-bottom: 2px;
+    border-bottom: 1px dotted #eee;
+}
+
+/* Кнопки */
+.close-btn,
+.start-btn,
+.reload-btn {
+    padding: 5px 15px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-left: 5px;
+}
+
+.close-btn {
+    background: #ff4444;
+    color: white;
+}
+
+.start-btn {
+    background: #4CAF50;
+    color: white;
+}
+
+.reload-btn {
+    background: #2196F3;
+    color: white;
+}
+
+.close-btn:hover,
+.start-btn:hover,
+.reload-btn:hover {
+    opacity: 0.9;
+}
+
+/* Квадрантні лінії */
+.quadrant-line {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.1);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.vertical-line {
+    width: 1px;
+    height: 100%;
+    left: 50%;
+    top: 0;
+}
+
+.horizontal-line {
+    width: 100%;
+    height: 1px;
+    top: 50%;
+    left: 0;
+}
+
+/* Таблиця результатів */
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.results-table th,
+.results-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+.results-table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+.method1 {
+    background-color: #e8f4fd;
+}
+
+.method2 {
+    background-color: #f0f8f0;
+}
+
+.controls-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#originalContent {
+    text-align: center;
+    padding: 20px;
+}
+
+#resultsContainer {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.texture {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    border: 1px solid #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-family: sans-serif;
+    font-size: 16px;
+    color: #000;
+}
+
+/* Текстури (сюди підставиш свої PNG/JPG 32×32) */
+.texture-q1 {
+    background: url("tex1.png") repeat;
+    left: 0;
+    top: 0;
+}
+
+.texture-q2 {
+    background: url("tex2.png") repeat;
+    right: 0;
+    top: 0;
+}
+
+.texture-q3 {
+    background: url("tex3.png") repeat;
+    left: 0;
+    bottom: 0;
+}
+
+.texture-q4 {
+    background: url("tex4.png") repeat;
+    right: 0;
+    bottom: 0;
+}
+
+/* --- Анімаційне поле --- */
+#workArea {
+    display: none;
+    /* показується лише після натискання Play */
+}
+
+/* animArea – контейнер для круга і текстур */
+#animArea {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Круг */
+.circle {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: green;
+}
+
+/* Текстурні квадрати (32x32) */
+.texture {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    border: 1px solid #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-family: sans-serif;
+    font-size: 16px;
+    color: #000;
+}
+
+/* Чотири різні текстури – підставиш свої зображення 32x32 */
+.texture-q1 {
+    left: 0;
+    top: 0;
+    background-image: url("images/text1.png");
+}
+
+.texture-q2 {
+    right: 0;
+    top: 0;
+    background-image: url("images/text2.png");
+}
+
+.texture-q3 {
+    left: 0;
+    bottom: 0;
+    background-image: url("images/text3.png");
+}
+
+.texture-q4 {
+    right: 0;
+    bottom: 0;
+    background-image: url("images/text4.png");
+}
+
+/* Таблиця результатів */
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.results-table th,
+.results-table td {
+    border: 1px solid #ccc;
+    padding: 4px 6px;
+    vertical-align: top;
+}
+
+.results-table th {
+    background: #f3f3f3;
+}
+
+.event-item {
+    font-size: 13px;
+}
